@@ -54,7 +54,6 @@ All portfolio copy, metrics, links, and project case studies live in typed data 
 - [ ] *(Optional)* Replace `public/resume.pdf` whenever you update your PDF résumé (currently serves your uploaded PDF verbatim).
 - [ ] *(Optional)* Update the Mermaid diagram in the separate `physics-rag-chatbot-web` repo README to match the confirmed `0.42` threshold / `25`-question suite.
 - [ ] *(Optional)* Set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` to enable privacy-friendly analytics.
-- [ ] *(Optional)* Copy `out/opengraph-image` to `public/og.png` if GitHub Pages serves the extensionless PNG without `image/png`.
 
 ### Confirmed Settings
 - Résumé PDF: `public/resume.pdf` (user's uploaded PDF, verbatim)

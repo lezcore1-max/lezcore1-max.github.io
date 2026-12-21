@@ -126,7 +126,6 @@ export const PROFILE = {
       name: "cpanai",
       title: "ControlPlane",
       repoUrl: "https://github.com/lezcore1-max/cpanai",
-      liveUrl: "https://cpanai-production.up.railway.app/#console",
       language: "Python",
       summary:
         "Real-time enterprise AI risk inspection layer routing responses to PASS / FIX / HUMAN / BLOCK across responsibility, groundedness, and cost checks, with a 75-case benchmark suite.",

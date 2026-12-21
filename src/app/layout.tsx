@@ -65,11 +65,21 @@ export const metadata: Metadata = {
     siteName: `${PROFILE.name} — Portfolio`,
     title: `${PROFILE.name} — ML Engineer`,
     description: PROFILE.seoDescription,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: `${PROFILE.name} — ML engineer building evaluated, production-minded AI systems`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${PROFILE.name} — ML Engineer`,
     description: PROFILE.seoDescription,
+    images: ["/og.png"],
   },
   robots: {
     index: true,

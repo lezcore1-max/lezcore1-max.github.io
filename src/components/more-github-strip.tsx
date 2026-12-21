@@ -60,17 +60,6 @@ export function MoreGithubStrip() {
                   Repo
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
-                {repo.liveUrl ? (
-                  <a
-                    href={repo.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[var(--text-body)] underline underline-offset-2 hover:text-[var(--text)]"
-                  >
-                    Live console
-                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                  </a>
-                ) : null}
                 {repo.statusNote ? (
                   <span className="text-[var(--text-muted)]">{repo.statusNote}</span>
                 ) : null}
