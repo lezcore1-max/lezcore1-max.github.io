@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #000000;
+  --surface: #050505;
+  --surface-2: #0a0a0a;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.85);
+  --text: #ffffff;
+  --text-body: rgba(255, 255, 255, 0.82);
+  --text-muted: rgba(255, 255, 255, 0.59); /* 7.14:1 on #000 (bumped from 0.55 to meet 7:1+ verify bar) */
+
+  /* Derived strictly from the core palette above (no extra gray hues) */
+  --bar-track: rgba(255, 255, 255, 0.1);
+  --bar-fill: #ffffff;
+  --bar-fill-alt: rgba(255, 255, 255, 0.4);
+  --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --grid-line: rgba(255, 255, 255, 0.045);
+
+  --heat-0: var(--surface-2);
+  --heat-1: rgba(255, 255, 255, 0.22);
+  --heat-2: rgba(255, 255, 255, 0.42);
+  --heat-3: rgba(255, 255, 255, 0.68);
+  --heat-4: #ffffff;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-script: var(--font-caveat), "Segoe Script", cursive;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  background-color: var(--bg);
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* Faint film grain using mix-blend-mode: overlay so #000 stays strictly #000 and panels stay <= #0A0A0A */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.015;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Subtle large line-art grid background at 4.5% white opacity */
+.section-grid {
+  position: relative;
+}
+
+.section-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 30%, transparent 100%);
+}
+
+.section-grid > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* True-black panels with rounded corners + faint top-edge highlight, no heavy shadows */
+.panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--top-highlight);
+}
+
+.panel-featured {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  box-shadow: var(--top-highlight);
+}
+
+.panel-nested {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--top-highlight);
+}
+
+/* Subtle monochrome hatching / dot patterns for bar differentiation (35-45% white) */
+.hatch-bar {
+  background-color: rgba(255, 255, 255, 0.14);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0.42) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.dot-bar {
+  background-color: rgba(255, 255, 255, 0.12);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.45) 1.1px, transparent 1.1px);
+  background-size: 6px 6px;
+}
+
+/* Dot-matrix LED ticker surface + slow marquee */
+.led-matrix {
+  background-color: var(--surface);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 0.9px, transparent 0.9px);
+  background-size: 5px 5px;
+}
+
+@keyframes led-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.led-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: led-scroll 28s linear infinite;
+}
+
+.led-marquee-wrap:hover .led-marquee-track,
+.led-marquee-wrap:focus-within .led-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .led-marquee-clone {
+    display: none;
+  }
+}
+
+/* Crisp visible white keyboard focus outlines */
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Print styles for /resume — pure white 1-page layout, zero black margins */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.35in 0.42in;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+  }
+
+  html,
+  body,
+  main,
+  .print-reset {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 8.5pt !important;
+    line-height: 1.24 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .film-grain,
+  .no-print,
+  .section-grid::before {
+    display: none !important;
+  }
+
+  .print-sheet,
+  .print-sheet * {
+    border-color: rgba(0, 0, 0, 0.22) !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-radius: 0 !important;
+  }
+
+  .print-sheet {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-sheet h1 {
+    font-size: 24pt !important;
+    line-height: 1 !important;
+  }
+
+  .print-sheet h2 {
+    font-size: 7.5pt !important;
+    margin-top: 0 !important;
+    padding-bottom: 2px !important;
+    border-bottom: 1px solid #000000 !important;
+  }
+
+  .print-sheet section {
+    margin-top: 8px !important;
+  }
+
+  .print-sheet li,
+  .print-sheet p,
+  .print-sheet dd,
+  .print-sheet dt {
+    font-size: 7.8pt !important;
+    line-height: 1.24 !important;
+  }
+
+  .print-sheet ul {
+    margin-top: 3px !important;
+  }
+}
